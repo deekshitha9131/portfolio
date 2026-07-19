@@ -1,0 +1,513 @@
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  Phone,
+  Download,
+  ExternalLink,
+  Code2,
+  Brain,
+  Server,
+  Wrench,
+  GraduationCap,
+  Award,
+  Briefcase,
+  Sparkles,
+  ArrowRight,
+} from "lucide-react";
+import profileImg from "@/assets/profile.jpg";
+import projectFlightImg from "@/assets/project-flight.jpg";
+
+export const Route = createFileRoute("/")({
+  component: Portfolio,
+});
+
+// EDIT ME: personal details
+const PROFILE = {
+  name: "Vasamsetti Deekshitha",
+  title: "AI Developer  ·  Python Developer  ·  Backend Developer",
+  email: "deekshithav969@gmail.com",
+  phone: "+91 9063777258",
+  github: "https://github.com/deekshitha9131",
+  linkedin: "https://www.linkedin.com/in/deekshithavasamsetti/",
+  resume: "/resume.pdf",
+  githubUser: "deekshitha9131",
+};
+
+const SKILLS: { label: string; icon: React.ComponentType<{ className?: string }>; items: string[] }[] = [
+  { label: "Programming", icon: Code2, items: ["Python", "SQL"] },
+  { label: "AI & Machine Learning", icon: Brain, items: ["Large Language Models (LLMs)", "Retrieval-Augmented Generation (RAG)", "Agentic AI"] },
+  { label: "Backend", icon: Server, items: ["FastAPI"] },
+  { label: "Tools", icon: Wrench, items: ["Git", "GitHub", "VS Code", "Postman"] },
+];
+
+const NAV = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
+];
+
+function Portfolio() {
+  return (
+    <div className="relative min-h-screen">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Education />
+        <Certifications />
+        <GithubStats />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Navbar() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 backdrop-blur-xl bg-background/40">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+        <a href="#top" className="flex items-center gap-2 font-display font-semibold">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-[image:var(--gradient-brand)] text-sm text-white shadow-[var(--shadow-glow-blue)]">
+            {"<>"}
+          </span>
+          <span className="text-gradient">{PROFILE.name.split(" ")[0]}.dev</span>
+        </a>
+        <nav className="hidden gap-7 text-sm text-muted-foreground md:flex">
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} className="transition-colors hover:text-foreground">
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <a href="#contact" className="btn-primary hidden md:inline-flex">
+          Hire Me <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden pt-32 md:pt-40">
+      <div className="pointer-events-none absolute inset-0 -z-10 [background:var(--gradient-radial)]" />
+      <div className="section-container !pt-0 grid gap-14 md:grid-cols-[1.15fr_0.85fr] md:items-center">
+        <div className="animate-[fade-in_0.7s_ease-out]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            Open to full-time opportunities
+          </div>
+          <h1 className="text-4xl font-bold leading-[1.05] md:text-6xl">
+            Hi, I'm <span className="text-gradient">{PROFILE.name}</span>
+            <br />
+            Building <span className="text-gradient">AI-powered</span> software.
+          </h1>
+          <p className="mt-4 text-sm font-medium tracking-wide text-muted-foreground md:text-base">
+            {PROFILE.title}
+          </p>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            Fresher passionate about building AI-powered applications using Python, SQL, FastAPI, LLMs, RAG, and Agentic AI.
+            Strong enthusiastic learner seeking opportunities to solve real-world problems and continuously grow as a software engineer.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={PROFILE.resume} download className="btn-primary">
+              <Download className="h-4 w-4" /> Download Resume
+            </a>
+            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn-ghost">
+              <Github className="h-4 w-4" /> GitHub
+            </a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
+            <a href="#contact" className="btn-ghost">
+              <Mail className="h-4 w-4" /> Contact Me
+            </a>
+          </div>
+        </div>
+
+        <div className="relative mx-auto flex justify-center">
+          <div className="absolute inset-0 -z-10 rounded-full bg-[image:var(--gradient-brand)] opacity-30 blur-3xl animate-glow-pulse" />
+          <div className="animate-float relative rounded-3xl border border-white/10 bg-white/5 p-2 backdrop-blur-xl shadow-[var(--shadow-glow)]">
+            <img
+              src={profileImg}
+              alt="Portrait of the developer"
+              width={1024}
+              height={1024}
+              className="h-64 w-64 rounded-2xl object-cover md:h-80 md:w-80"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
+  return (
+    <div className="mb-12 max-w-2xl">
+      <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+        <Sparkles className="h-3.5 w-3.5 text-brand-purple" /> {eyebrow}
+      </div>
+      <h2 className="text-3xl font-bold md:text-4xl">
+        {title.split(" ").map((w, i, arr) =>
+          i === arr.length - 1 ? <span key={i} className="text-gradient">{w}</span> : <span key={i}>{w} </span>,
+        )}
+      </h2>
+      {description && <p className="mt-4 text-muted-foreground">{description}</p>}
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="section-container">
+      <SectionHeading eyebrow="About" title="A little about me" />
+      <div className="glass-card glass-card-hover p-6 md:p-10">
+        <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+          I am a Computer Science graduate and a fresher passionate about Artificial Intelligence and Backend Development.
+          I enjoy learning new technologies and building practical projects. I am currently looking for full-time opportunities
+          where I can contribute, learn from experienced engineers, and grow as an AI/Backend Developer.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="section-container">
+      <SectionHeading eyebrow="Toolbox" title="Skills & Technologies" description="Technologies I use to design, build and ship intelligent applications." />
+      <div className="grid gap-6 md:grid-cols-2">
+        {SKILLS.map((group) => {
+          const Icon = group.icon;
+          return (
+            <div key={group.label} className="glass-card glass-card-hover p-6">
+              <div className="mb-5 flex items-center gap-3">
+                <div className="grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow-blue)]">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-semibold">{group.label}</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((s) => (
+                  <span key={s} className="badge-skill">{s}</span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({
+  title,
+  description,
+  image,
+  features,
+  tech,
+  github,
+  demo,
+  comingSoon,
+}: {
+  title: string;
+  description: string;
+  image?: string;
+  features?: string[];
+  tech?: string[];
+  github?: string;
+  demo?: string;
+  comingSoon?: boolean;
+}) {
+  return (
+    <article className="glass-card glass-card-hover group flex flex-col overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/5">
+        {image ? (
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            width={1024}
+            height={640}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <div className="grid h-full w-full place-items-center bg-white/5">
+            <span className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs uppercase tracking-widest text-muted-foreground backdrop-blur">
+              Coming Soon
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="text-xl font-semibold">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+
+        {features && features.length > 0 && (
+          <div className="mt-5">
+            <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Features</div>
+            <ul className="space-y-1 text-sm">
+              {features.map((f) => (
+                <li key={f} className="flex gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[image:var(--gradient-brand)]" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {tech && tech.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {tech.map((t) => <span key={t} className="badge-skill">{t}</span>)}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-3 pt-2">
+          {comingSoon ? (
+            <span className="btn-ghost cursor-not-allowed opacity-70">In Development</span>
+          ) : (
+            <>
+              <a href={github ?? "#"} target="_blank" rel="noreferrer" className="btn-ghost">
+                <Github className="h-4 w-4" /> Code
+              </a>
+              <a href={demo ?? "#"} target="_blank" rel="noreferrer" className="btn-primary">
+                <ExternalLink className="h-4 w-4" /> Live Demo
+              </a>
+            </>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="section-container">
+      <SectionHeading eyebrow="Work" title="Featured Projects" description="Selected projects showcasing my interest in AI and backend engineering." />
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ProjectCard
+          title="AI Intelligence Flight"
+          description="An AI-powered application designed to provide intelligent flight-related assistance using modern AI concepts. Focuses on solving real-world travel problems with scalable architecture and intelligent automation."
+          image={projectFlightImg}
+          features={[
+            "Natural-language flight assistance",
+            "Retrieval-augmented answers over travel data",
+            "Scalable, modular backend architecture",
+            "Agentic reasoning for multi-step tasks",
+          ]}
+          tech={["Python", "FastAPI", "LLMs", "RAG", "Agentic AI"]}
+          github={PROFILE.github}
+          demo="#"
+        />
+        <ProjectCard
+          title="LLM Application"
+          description="A production-oriented LLM application exploring prompt engineering, evaluation, and safe deployment patterns."
+          tech={["Python", "LLMs", "FastAPI"]}
+          comingSoon
+        />
+        <ProjectCard
+          title="FastAPI Backend Project"
+          description="A clean, well-architected FastAPI backend service with authentication, database integration, and API best practices."
+          tech={["FastAPI", "Python", "SQL"]}
+          comingSoon
+        />
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" className="section-container">
+      <SectionHeading eyebrow="Experience" title="Where I am today" />
+      <div className="glass-card glass-card-hover p-6 md:p-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start">
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow)]">
+            <Briefcase className="h-6 w-6" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="text-xl font-semibold">Fresher — Actively Seeking Full-Time Opportunities</h3>
+              <span className="text-sm text-muted-foreground">2026 — Present</span>
+            </div>
+            <p className="mt-3 text-muted-foreground">
+              Although I am a fresher, I continuously build projects, improve my technical skills, and enjoy learning new technologies.
+              I am excited to contribute to innovative teams and solve meaningful engineering challenges.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Education() {
+  const items = [
+    { school: "Sri Indu College of Engineering and Technology, Hyderabad", degree: "B.Tech in Artificial Intelligence & Data Science", period: "2022 — 2026", detail: "Coursework in Data Structures, Algorithms, Databases, Machine Learning, and Artificial Intelligence." },
+    { school: "SR Junior College, Hyderabad", degree: "Higher Secondary (12th) — MPC", period: "2020 — 2022", detail: "Science stream with a focus on Mathematics, Physics, and Chemistry." },
+  ];
+  return (
+    <section id="education" className="section-container">
+      <SectionHeading eyebrow="Learning" title="Education" />
+      <ol className="relative border-l border-white/10 pl-6">
+        {items.map((it, i) => (
+          <li key={i} className="mb-8 last:mb-0">
+            <span className="absolute -left-[9px] mt-1.5 grid h-4 w-4 place-items-center rounded-full bg-[image:var(--gradient-brand)] shadow-[var(--shadow-glow)]">
+              <GraduationCap className="h-2.5 w-2.5 text-white" />
+            </span>
+            <div className="glass-card glass-card-hover p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold">{it.school}</h3>
+                <span className="text-xs text-muted-foreground">{it.period}</span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-foreground/90">{it.degree}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{it.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Certifications() {
+  const certs = [
+    { title: "Certification Title", issuer: "Issuing Organization", year: "2025" },
+    { title: "Certification Title", issuer: "Issuing Organization", year: "2025" },
+    { title: "Certification Title", issuer: "Issuing Organization", year: "2024" },
+  ];
+  return (
+    <section id="certifications" className="section-container">
+      <SectionHeading eyebrow="Credentials" title="Certifications" />
+      <div className="grid gap-6 md:grid-cols-3">
+        {certs.map((c, i) => (
+          <div key={i} className="glass-card glass-card-hover p-6">
+            <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow-blue)]">
+              <Award className="h-5 w-5" />
+            </div>
+            <h3 className="text-base font-semibold">{c.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{c.issuer}</p>
+            <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">{c.year}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function GithubStats() {
+  const user = PROFILE.githubUser;
+  return (
+    <section id="github" className="section-container">
+      <SectionHeading eyebrow="GitHub" title="Activity & Statistics" description="A live snapshot of my open-source activity and language usage." />
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="glass-card p-4">
+          <img
+            loading="lazy"
+            src={`https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=a78bfa&icon_color=60a5fa&text_color=cbd5e1`}
+            alt="GitHub stats"
+            className="w-full"
+          />
+        </div>
+        <div className="glass-card p-4">
+          <img
+            loading="lazy"
+            src={`https://github-readme-streak-stats.herokuapp.com?user=${user}&theme=tokyonight&hide_border=true&background=00000000&stroke=a78bfa&ring=60a5fa&fire=a78bfa&currStreakLabel=cbd5e1`}
+            alt="GitHub streak"
+            className="w-full"
+          />
+        </div>
+        <div className="glass-card p-4 md:col-span-2">
+          <img
+            loading="lazy"
+            src={`https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=a78bfa&text_color=cbd5e1&langs_count=8`}
+            alt="Top languages"
+            className="mx-auto"
+          />
+        </div>
+        <div className="glass-card p-4 md:col-span-2">
+          <img
+            loading="lazy"
+            src={`https://ghchart.rshah.org/8b5cf6/${user}`}
+            alt="GitHub contribution graph"
+            className="w-full"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="section-container">
+      <SectionHeading eyebrow="Contact" title="Let's build something together" description="I'm actively looking for full-time AI/Backend Developer roles. The fastest way to reach me is via email, phone, or LinkedIn." />
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <a href={`mailto:${PROFILE.email}`} className="glass-card glass-card-hover flex items-start gap-4 p-6">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
+            <Mail className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">Email</div>
+            <div className="mt-1 truncate font-medium">{PROFILE.email}</div>
+          </div>
+        </a>
+        <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glass-card glass-card-hover flex items-start gap-4 p-6">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
+            <Phone className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">Phone</div>
+            <div className="mt-1 truncate font-medium">{PROFILE.phone}</div>
+          </div>
+        </a>
+        <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glass-card glass-card-hover flex items-start gap-4 p-6">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
+            <Linkedin className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">LinkedIn</div>
+            <div className="mt-1 truncate font-medium">Connect with me</div>
+          </div>
+        </a>
+        <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glass-card glass-card-hover flex items-start gap-4 p-6">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
+            <Github className="h-5 w-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">GitHub</div>
+            <div className="mt-1 truncate font-medium">See my code</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-white/5 py-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 md:flex-row md:px-8">
+        <p className="text-sm text-muted-foreground">
+          Built with <span className="text-gradient font-semibold">♥</span> using React and Tailwind CSS.
+        </p>
+        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}
