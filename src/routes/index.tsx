@@ -21,6 +21,7 @@ import projectFlightImg from "@/assets/project-flight.jpg";
 import projectBankingImg from "@/assets/project-banking.jpg";
 import projectChessImg from "@/assets/project-chess.jpg";
 import sqlAdvancedCert from "@/assets/sql-advanced-cert.png";
+import resumePdf from "@/assets/resume.pdf";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
@@ -34,7 +35,7 @@ const PROFILE = {
   phone: "+91 9063777258",
   github: "https://github.com/deekshitha9131",
   linkedin: "https://www.linkedin.com/in/deekshithavasamsetti/",
-  resume: "/resume.pdf",
+  resume: resumePdf,
   githubUser: "deekshitha9131",
 };
 
@@ -125,7 +126,7 @@ function Hero() {
             Strong enthusiastic learner seeking opportunities to solve real-world problems and continuously grow as a software engineer.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={PROFILE.resume} download className="btn-primary">
+            <a href={PROFILE.resume} download="Vasamsetti_Deekshitha_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary">
               <Download className="h-4 w-4" /> Download Resume
             </a>
             <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn-ghost">
@@ -409,17 +410,16 @@ function Education() {
 }
 
 function Certifications() {
-const certs = [
-  {
-    title: "SQL (Advanced)",
-    issuer: "HackerRank",
-    year: "2026",
-    date: "20 Jul, 2026",
-    image: sqlAdvancedCert,
-    credentialId: "BA6F6B6B2EE2",
-  },
-];
-
+  const certs = [
+    {
+      title: "SQL (Advanced)",
+      issuer: "HackerRank",
+      year: "2026",
+      date: "20 Jul, 2026",
+      image: sqlAdvancedCert,
+      credentialId: "BA6F6B6B2EE2",
+    },
+  ];
   return (
     <section id="certifications" className="section-container">
       <SectionHeading eyebrow="Credentials" title="Certifications" />
