@@ -18,6 +18,9 @@ import {
 } from "lucide-react";
 import profileImg from "@/assets/profile.jpg";
 import projectFlightImg from "@/assets/project-flight.jpg";
+import projectBankingImg from "@/assets/project-banking.jpg";
+import projectChessImg from "@/assets/project-chess.jpg";
+import sqlAdvancedCert from "@/assets/sql-advanced-cert.png";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
@@ -298,8 +301,24 @@ function ProjectCard({
 function Projects() {
   return (
     <section id="projects" className="section-container">
-      <SectionHeading eyebrow="Work" title="Featured Projects" description="Selected projects showcasing my interest in AI and backend engineering." />
+      <SectionHeading eyebrow="Work" title="Featured Projects" description="Selected projects showcasing my interest in AI, data engineering, and backend development." />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ProjectCard
+          title="Banking Customer & Transaction Analysis"
+          description="An end-to-end banking analytics solution built using MySQL, Python, Power BI, and GitHub. It simulates a real-world banking environment by generating realistic data and transforming it into actionable business insights through SQL analysis and interactive dashboards."
+          image={projectBankingImg}
+          features={[
+            "Normalized database schema with PKs, FKs, indexes & constraints",
+            "Realistic data generation using Python & Faker",
+            "EDA, customer segmentation, branch & loan portfolio analysis",
+            "Window functions, CTEs, views, stored procedures & triggers",
+            "Query optimization with EXPLAIN and indexing",
+            "Executive, customer, transaction & loan Power BI dashboards",
+          ]}
+          tech={["MySQL", "Python", "Faker", "Pandas", "Power BI", "GitHub"]}
+          github="https://github.com/deekshitha9131/Banking_Customer_Transaction_Analysis.git"
+          demo="#"
+        />
         <ProjectCard
           title="AI Intelligence Flight"
           description="An AI-powered application designed to provide intelligent flight-related assistance using modern AI concepts. Focuses on solving real-world travel problems with scalable architecture and intelligent automation."
@@ -315,16 +334,20 @@ function Projects() {
           demo="#"
         />
         <ProjectCard
-          title="LLM Application"
-          description="A production-oriented LLM application exploring prompt engineering, evaluation, and safe deployment patterns."
-          tech={["Python", "LLMs", "FastAPI"]}
-          comingSoon
-        />
-        <ProjectCard
-          title="FastAPI Backend Project"
-          description="A clean, well-architected FastAPI backend service with authentication, database integration, and API best practices."
-          tech={["FastAPI", "Python", "SQL"]}
-          comingSoon
+          title="Chess AI"
+          description="A desktop chess application built with Python, Pygame, and python-chess, featuring a modular architecture and an AI opponent powered by Minimax with Alpha-Beta Pruning."
+          image={projectChessImg}
+          features={[
+            "Interactive chess board with legal move validation",
+            "AI opponent with 3 difficulty levels",
+            "Minimax search with Alpha-Beta pruning",
+            "Piece-Square Table evaluation & move ordering",
+            "Built-in opening book, live AI stats, SAN history & PGN export",
+            "Undo, restart, pawn promotion, checkmate & stalemate detection",
+          ]}
+          tech={["Python", "Pygame", "python-chess"]}
+          github="https://github.com/deekshitha9131/chess-game.git"
+          demo="#"
         />
       </div>
     </section>
@@ -387,22 +410,43 @@ function Education() {
 
 function Certifications() {
   const certs = [
-    { title: "Certification Title", issuer: "Issuing Organization", year: "2025" },
-    { title: "Certification Title", issuer: "Issuing Organization", year: "2025" },
-    { title: "Certification Title", issuer: "Issuing Organization", year: "2024" },
+    {
+      title: "SQL (Advanced)",
+      issuer: "HackerRank",
+      year: "2026",
+      date: "20 Jul, 2026",
+      image: "./src/assets/sql-advanced-cert.png",
+      credentialId: "BA6F6B6B2EE2",
+    },
   ];
+
   return (
     <section id="certifications" className="section-container">
       <SectionHeading eyebrow="Credentials" title="Certifications" />
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {certs.map((c, i) => (
-          <div key={i} className="glass-card glass-card-hover p-6">
-            <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow-blue)]">
-              <Award className="h-5 w-5" />
+          <div key={i} className="glass-card glass-card-hover overflow-hidden">
+            {c.image && (
+              <div className="aspect-[4/3] overflow-hidden border-b border-white/5 bg-white/5">
+                <img
+                  src={c.image}
+                  alt={`${c.title} certificate from ${c.issuer}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+            )}
+            <div className="p-6">
+              <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow-blue)]">
+                <Award className="h-5 w-5" />
+              </div>
+              <h3 className="text-base font-semibold">{c.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{c.issuer}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-widest text-muted-foreground">
+                <span>{c.date ?? c.year}</span>
+                {c.credentialId && <span className="normal-case tracking-normal">ID: {c.credentialId}</span>}
+              </div>
             </div>
-            <h3 className="text-base font-semibold">{c.title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{c.issuer}</p>
-            <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">{c.year}</p>
           </div>
         ))}
       </div>
