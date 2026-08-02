@@ -409,16 +409,16 @@ function Education() {
 }
 
 function Certifications() {
-  const certs = [
-    {
-      title: "SQL (Advanced)",
-      issuer: "HackerRank",
-      year: "2026",
-      date: "20 Jul, 2026",
-      image: "./src/assets/sql-advanced-cert.png",
-      credentialId: "BA6F6B6B2EE2",
-    },
-  ];
+const certs = [
+  {
+    title: "SQL (Advanced)",
+    issuer: "HackerRank",
+    year: "2026",
+    date: "20 Jul, 2026",
+    image: sqlAdvancedCert,
+    credentialId: "BA6F6B6B2EE2",
+  },
+];
 
   return (
     <section id="certifications" className="section-container">
