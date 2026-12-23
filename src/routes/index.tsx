@@ -5,7 +5,6 @@ import {
   Mail,
   Phone,
   Download,
-  ExternalLink,
   Code2,
   Brain,
   Server,
@@ -20,6 +19,7 @@ import profileImg from "@/assets/profile.jpg";
 import projectFlightImg from "@/assets/project-flight.jpg";
 import projectBankingImg from "@/assets/project-banking.jpg";
 import projectChessImg from "@/assets/project-chess.jpg";
+import projectEmailImg from "@/assets/email-assistant.png";
 import sqlAdvancedCert from "@/assets/sql-advanced-cert.png";
 import resumePdf from "@/assets/resume.pdf";
 
@@ -32,7 +32,7 @@ const PROFILE = {
   name: "Vasamsetti Deekshitha",
   title: "AI Developer  ·  Python Developer  ·  Backend Developer",
   email: "deekshithav969@gmail.com",
-  phone: "+91 9063777258",
+  phone: "+91 9392931422",
   github: "https://github.com/deekshitha9131",
   linkedin: "https://www.linkedin.com/in/deekshithavasamsetti/",
   resume: resumePdf,
@@ -40,10 +40,12 @@ const PROFILE = {
 };
 
 const SKILLS: { label: string; icon: React.ComponentType<{ className?: string }>; items: string[] }[] = [
-  { label: "Programming", icon: Code2, items: ["Python", "SQL"] },
-  { label: "AI & Machine Learning", icon: Brain, items: ["Large Language Models (LLMs)", "Retrieval-Augmented Generation (RAG)", "Agentic AI"] },
-  { label: "Backend", icon: Server, items: ["FastAPI"] },
-  { label: "Tools", icon: Wrench, items: ["Git", "GitHub", "VS Code", "Postman"] },
+  { label: "Programming Languages", icon: Code2, items: ["Python", "SQL"] },
+  { label: "Artificial Intelligence", icon: Brain, items: ["Large Language Models (LLMs)", "Retrieval-Augmented Generation (RAG)", "Agentic AI", "Prompt Engineering"] },
+  { label: "Backend Development", icon: Server, items: ["FastAPI", "REST APIs", "SQLAlchemy", "JWT Authentication"] },
+  { label: "Databases & Infrastructure", icon: Server, items: ["PostgreSQL", "MySQL", "pgvector", "Docker"] },
+  { label: "Developer Tools", icon: Wrench, items: ["Git", "GitHub", "VS Code", "Postman", "Pytest"] },
+  { label: "Frontend (Supporting Skills)", icon: Code2, items: ["React", "TypeScript", "HTML", "CSS"] },
 ];
 
 const NAV = [
@@ -192,7 +194,7 @@ function About() {
 function Skills() {
   return (
     <section id="skills" className="section-container">
-      <SectionHeading eyebrow="Toolbox" title="Skills & Technologies" description="Technologies I use to design, build and ship intelligent applications." />
+      <SectionHeading eyebrow="Toolbox" title="Skills & Technologies" description="Technologies I use to design, develop and build AI-powered backend applications." />
       <div className="grid gap-6 md:grid-cols-2">
         {SKILLS.map((group) => {
           const Icon = group.icon;
@@ -224,7 +226,6 @@ function ProjectCard({
   features,
   tech,
   github,
-  demo,
   comingSoon,
 }: {
   title: string;
@@ -233,11 +234,10 @@ function ProjectCard({
   features?: string[];
   tech?: string[];
   github?: string;
-  demo?: string;
   comingSoon?: boolean;
 }) {
   return (
-    <article className="glass-card glass-card-hover group flex flex-col overflow-hidden">
+    <article className="glass-card glass-card-hover group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-white/5">
         {image ? (
           <img
@@ -280,18 +280,13 @@ function ProjectCard({
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap gap-3 pt-2">
+        <div className="mt-auto flex flex-wrap gap-3 pt-6">
           {comingSoon ? (
             <span className="btn-ghost cursor-not-allowed opacity-70">In Development</span>
           ) : (
-            <>
-              <a href={github ?? "#"} target="_blank" rel="noreferrer" className="btn-ghost">
-                <Github className="h-4 w-4" /> Code
-              </a>
-              <a href={demo ?? "#"} target="_blank" rel="noreferrer" className="btn-primary">
-                <ExternalLink className="h-4 w-4" /> Live Demo
-              </a>
-            </>
+            <a href={github ?? "#"} target="_blank" rel="noreferrer" className="btn-ghost">
+              <Github className="h-4 w-4" /> Code
+            </a>
           )}
         </div>
       </div>
@@ -305,6 +300,47 @@ function Projects() {
       <SectionHeading eyebrow="Work" title="Featured Projects" description="Selected projects showcasing my interest in AI, data engineering, and backend development." />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <ProjectCard
+          title="Autonomous Software Testing and Bug Investigation Agent"
+          description="An autonomous AI agent designed to assist with software testing, bug investigation, and automated debugging workflows."
+          features={[
+            "Autonomous test and bug-investigation workflows",
+            "AI-assisted analysis of software failures",
+            "Automated issue detection and investigation",
+          ]}
+          tech={["Python", "FastAPI", "LLMs", "Agentic AI", "PostgreSQL", "Pytest"]}
+          github="https://github.com/deekshitha9131/autonomous_software_testing"
+        />
+        <ProjectCard
+          title="AI Email Assistant"
+          description="An end-to-end AI email management application that integrates Gmail with FastAPI and n8n automation. It analyzes incoming emails, generates reply drafts, tracks follow-ups, and sends replies only after explicit human approval."
+          image={projectEmailImg}
+          features={[
+            "Gmail OAuth, incremental sync and thread-aware email retrieval",
+            "AI classification by category, intent, urgency and sentiment",
+            "AI-generated reply drafts with human approval before sending",
+            "Priority alerts and automated follow-up tracking",
+            "n8n workflow orchestration with retries and error handling",
+            "Idempotent automation for safe, duplicate-free processing",
+          ]}
+          tech={["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "pgvector", "LLMs"]}
+          github="https://github.com/deekshitha9131/AI_Email_Assisstant.git"
+        />
+        <ProjectCard
+          title="AI Flight Intelligence"
+          description="An end-to-end AI flight intelligence platform for searching real flight options, chatting naturally about travel plans, predicting estimated prices, and ranking recommendations. It combines a React interface with a FastAPI backend, PostgreSQL persistence, JWT authentication, and external flight and LLM integrations."
+          image={projectFlightImg}
+          features={[
+            "JWT-authenticated flight search with origin, destination, dates and cabin options",
+            "Context-aware natural-language assistant with validated structured flight parameters",
+            "Real-time flight-provider data with honest handling of unavailable results",
+            "Machine-learning-based estimated flight-price predictions",
+            "Preference-aware flight ranking with clear recommendation explanations",
+            "Persistent conversation history and Dockerized local deployment",
+          ]}
+          tech={["Python", "FastAPI", "React", "PostgreSQL", "SQLAlchemy", "LLMs"]}
+          github="https://github.com/deekshitha9131/AI_Flight_Intelligence"
+        />
+        <ProjectCard
           title="Banking Customer & Transaction Analysis"
           description="An end-to-end banking analytics solution built using MySQL, Python, Power BI, and GitHub. It simulates a real-world banking environment by generating realistic data and transforming it into actionable business insights through SQL analysis and interactive dashboards."
           image={projectBankingImg}
@@ -316,23 +352,8 @@ function Projects() {
             "Query optimization with EXPLAIN and indexing",
             "Executive, customer, transaction & loan Power BI dashboards",
           ]}
-          tech={["MySQL", "Python", "Faker", "Pandas", "Power BI", "GitHub"]}
+          tech={["MySQL", "Python", "Pandas", "Power BI", "GitHub"]}
           github="https://github.com/deekshitha9131/Banking_Customer_Transaction_Analysis.git"
-          demo="#"
-        />
-        <ProjectCard
-          title="AI Intelligence Flight"
-          description="An AI-powered application designed to provide intelligent flight-related assistance using modern AI concepts. Focuses on solving real-world travel problems with scalable architecture and intelligent automation."
-          image={projectFlightImg}
-          features={[
-            "Natural-language flight assistance",
-            "Retrieval-augmented answers over travel data",
-            "Scalable, modular backend architecture",
-            "Agentic reasoning for multi-step tasks",
-          ]}
-          tech={["Python", "FastAPI", "LLMs", "RAG", "Agentic AI"]}
-          github={PROFILE.github}
-          demo="#"
         />
         <ProjectCard
           title="Chess AI"
@@ -348,7 +369,6 @@ function Projects() {
           ]}
           tech={["Python", "Pygame", "python-chess"]}
           github="https://github.com/deekshitha9131/chess-game.git"
-          demo="#"
         />
       </div>
     </section>
