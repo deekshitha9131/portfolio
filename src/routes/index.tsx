@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import {
   Github,
   Linkedin,
   Mail,
   Phone,
   Download,
+  Eye,
+  X,
   Code2,
   Brain,
   Server,
@@ -20,6 +23,7 @@ import projectFlightImg from "@/assets/project-flight.jpg";
 import projectBankingImg from "@/assets/project-banking.jpg";
 import projectChessImg from "@/assets/project-chess.jpg";
 import projectEmailImg from "@/assets/email-assistant.png";
+import softwareTestingImg from "@/assets/sotwaretesting.png";
 import sqlAdvancedCert from "@/assets/sql-advanced-cert.png";
 import resumePdf from "@/assets/resume.pdf";
 
@@ -85,7 +89,7 @@ function Navbar() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-[image:var(--gradient-brand)] text-sm text-white shadow-[var(--shadow-glow-blue)]">
             {"<>"}
           </span>
-          <span className="text-gradient">{PROFILE.name.split(" ")[0]}.dev</span>
+          <span className="text-gradient">Deekshitha</span>
         </a>
         <nav className="hidden gap-7 text-sm text-muted-foreground md:flex">
           {NAV.map((n) => (
@@ -103,6 +107,24 @@ function Navbar() {
 }
 
 function Hero() {
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isResumeOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsResumeOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [isResumeOpen]);
+
   return (
     <section id="top" className="relative overflow-hidden pt-32 md:pt-40">
       <div className="pointer-events-none absolute inset-0 -z-10 [background:var(--gradient-radial)]" />
@@ -116,21 +138,22 @@ function Hero() {
             Open to full-time opportunities
           </div>
           <h1 className="text-4xl font-bold leading-[1.05] md:text-6xl">
-            Hi, I'm <span className="text-gradient">{PROFILE.name}</span>
-            <br />
-            Building <span className="text-gradient">AI-powered</span> software.
+            Hi, I'm <span className="text-gradient">Vasamsetti Deekshitha</span>
           </h1>
+          <p className="mt-4 text-2xl font-bold leading-snug md:text-3xl">
+            Building <span className="text-gradient">AI-powered applications</span> and backend systems.
+          </p>
           <p className="mt-4 text-sm font-medium tracking-wide text-muted-foreground md:text-base">
-            {PROFILE.title}
+            Aspiring AI Engineer · Python Backend Developer
           </p>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Fresher passionate about building AI-powered applications using Python, SQL, FastAPI, LLMs, RAG, and Agentic AI.
-            Strong enthusiastic learner seeking opportunities to solve real-world problems and continuously grow as a software engineer.
+            I build practical applications using Python, FastAPI, SQL, PostgreSQL, and LLM technologies.
+            I enjoy developing backend systems, integrating AI capabilities, and solving real-world problems through hands-on projects.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={PROFILE.resume} download="Vasamsetti_Deekshitha_Resume.pdf" target="_blank" rel="noreferrer" className="btn-primary">
-              <Download className="h-4 w-4" /> Download Resume
-            </a>
+            <button type="button" onClick={() => setIsResumeOpen(true)} className="btn-primary">
+              <Eye className="h-4 w-4" /> View Resume
+            </button>
             <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn-ghost">
               <Github className="h-4 w-4" /> GitHub
             </a>
@@ -156,13 +179,53 @@ function Hero() {
           </div>
         </div>
       </div>
+
+      {isResumeOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-sm md:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume preview"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsResumeOpen(false);
+          }}
+        >
+          <div className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <h2 className="text-sm font-semibold md:text-base">Vasamsetti Deekshitha — Resume</h2>
+              <div className="flex items-center gap-2">
+                <a
+                  href={PROFILE.resume}
+                  download="Vasamsetti_Deekshitha_Resume.pdf"
+                  className="btn-primary px-3 py-2 text-xs md:text-sm"
+                >
+                  <Download className="h-4 w-4" /> Download
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setIsResumeOpen(false)}
+                  className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 transition-colors hover:bg-white/10"
+                  aria-label="Close resume preview"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+            <iframe
+              src={`${PROFILE.resume}#toolbar=0&navpanes=0`}
+              title="Vasamsetti Deekshitha Resume"
+              className="min-h-0 flex-1 border-0 bg-white"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
   return (
-    <div className="mb-12 max-w-2xl">
+    <div className="mb-7 max-w-2xl">
       <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
         <Sparkles className="h-3.5 w-3.5 text-brand-purple" /> {eyebrow}
       </div>
@@ -180,11 +243,20 @@ function About() {
   return (
     <section id="about" className="section-container">
       <SectionHeading eyebrow="About" title="A little about me" />
-      <div className="glass-card glass-card-hover p-6 md:p-10">
-        <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-          I am a Computer Science graduate and a fresher passionate about Artificial Intelligence and Backend Development.
-          I enjoy learning new technologies and building practical projects. I am currently looking for full-time opportunities
-          where I can contribute, learn from experienced engineers, and grow as an AI/Backend Developer.
+      <div className="glass-card glass-card-hover p-5 md:p-7">
+        <p className="space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <span className="block">
+            I'm an aspiring <strong className="font-semibold text-foreground">AI and Backend Developer</strong> interested in building intelligent, reliable, and scalable software applications.
+          </span>
+          <span className="block">
+            My primary technologies include <strong className="font-semibold text-foreground">Python, FastAPI, SQL, and PostgreSQL</strong>. I've also worked with LLM integrations, Retrieval-Augmented Generation (RAG), and AI-powered automation through hands-on projects.
+          </span>
+          <span className="block">
+            I enjoy understanding how systems work, developing backend APIs, integrating databases, and applying AI to practical problems. I'm continuously strengthening my programming and problem-solving skills.
+          </span>
+          <span className="block">
+            I'm currently seeking a full-time opportunity as a <strong className="font-semibold text-foreground">Python Backend Developer or AI Engineer</strong>, where I can contribute to real-world engineering projects and grow as a software developer.
+          </span>
         </p>
       </div>
     </section>
@@ -195,12 +267,12 @@ function Skills() {
   return (
     <section id="skills" className="section-container">
       <SectionHeading eyebrow="Toolbox" title="Skills & Technologies" description="Technologies I use to design, develop and build AI-powered backend applications." />
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 md:gap-5">
         {SKILLS.map((group) => {
           const Icon = group.icon;
           return (
-            <div key={group.label} className="glass-card glass-card-hover p-6">
-              <div className="mb-5 flex items-center gap-3">
+            <div key={group.label} className="glass-card glass-card-hover p-5">
+              <div className="mb-4 flex items-center gap-3">
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow-blue)]">
                   <Icon className="h-5 w-5" />
                 </div>
@@ -256,12 +328,12 @@ function ProjectCard({
           </div>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-5">
         <h3 className="text-xl font-semibold">{title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
 
         {features && features.length > 0 && (
-          <div className="mt-5">
+          <div className="mt-4">
             <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Features</div>
             <ul className="space-y-1 text-sm">
               {features.map((f) => (
@@ -275,12 +347,12 @@ function ProjectCard({
         )}
 
         {tech && tech.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {tech.map((t) => <span key={t} className="badge-skill">{t}</span>)}
           </div>
         )}
 
-        <div className="mt-auto flex flex-wrap gap-3 pt-6">
+        <div className="mt-auto flex flex-wrap gap-3 pt-4">
           {comingSoon ? (
             <span className="btn-ghost cursor-not-allowed opacity-70">In Development</span>
           ) : (
@@ -298,10 +370,11 @@ function Projects() {
   return (
     <section id="projects" className="section-container">
       <SectionHeading eyebrow="Work" title="Featured Projects" description="Selected projects showcasing my interest in AI, data engineering, and backend development." />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
         <ProjectCard
           title="Autonomous Software Testing and Bug Investigation Agent"
           description="An autonomous AI agent designed to assist with software testing, bug investigation, and automated debugging workflows."
+          image={softwareTestingImg}
           features={[
             "Autonomous test and bug-investigation workflows",
             "AI-assisted analysis of software failures",
@@ -379,8 +452,8 @@ function Experience() {
   return (
     <section id="experience" className="section-container">
       <SectionHeading eyebrow="Experience" title="Where I am today" />
-      <div className="glass-card glass-card-hover p-6 md:p-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start">
+      <div className="glass-card glass-card-hover p-5 md:p-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start">
           <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow)]">
             <Briefcase className="h-6 w-6" />
           </div>
@@ -402,19 +475,19 @@ function Experience() {
 
 function Education() {
   const items = [
-    { school: "Sri Indu College of Engineering and Technology, Hyderabad", degree: "B.Tech in Artificial Intelligence & Data Science", period: "2022 — 2026", detail: "Coursework in Data Structures, Algorithms, Databases, Machine Learning, and Artificial Intelligence." },
-    { school: "SR Junior College, Hyderabad", degree: "Higher Secondary (12th) — MPC", period: "2020 — 2022", detail: "Science stream with a focus on Mathematics, Physics, and Chemistry." },
+    { school: "Sri Indu College of Engineering and Technology, Hyderabad", degree: "B.Tech in Artificial Intelligence & Data Science", period: "2023 — 2027", detail: "Coursework in Data Structures, Algorithms, Databases, Machine Learning, and Artificial Intelligence." },
+    { school: "SR Junior College, Hyderabad", degree: "Higher Secondary (12th) — MPC", period: "2021 — 2023", detail: "Science stream with a focus on Mathematics, Physics, and Chemistry." },
   ];
   return (
     <section id="education" className="section-container">
       <SectionHeading eyebrow="Learning" title="Education" />
       <ol className="relative border-l border-white/10 pl-6">
         {items.map((it, i) => (
-          <li key={i} className="mb-8 last:mb-0">
+          <li key={i} className="mb-4 last:mb-0">
             <span className="absolute -left-[9px] mt-1.5 grid h-4 w-4 place-items-center rounded-full bg-[image:var(--gradient-brand)] shadow-[var(--shadow-glow)]">
               <GraduationCap className="h-2.5 w-2.5 text-white" />
             </span>
-            <div className="glass-card glass-card-hover p-5">
+            <div className="glass-card glass-card-hover p-4 md:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-lg font-semibold">{it.school}</h3>
                 <span className="text-xs text-muted-foreground">{it.period}</span>
@@ -443,7 +516,7 @@ function Certifications() {
   return (
     <section id="certifications" className="section-container">
       <SectionHeading eyebrow="Credentials" title="Certifications" />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
         {certs.map((c, i) => (
           <div key={i} className="glass-card glass-card-hover overflow-hidden">
             {c.image && (
@@ -456,7 +529,7 @@ function Certifications() {
                 />
               </div>
             )}
-            <div className="p-6">
+            <div className="p-5">
               <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white shadow-[var(--shadow-glow-blue)]">
                 <Award className="h-5 w-5" />
               </div>
@@ -479,8 +552,8 @@ function GithubStats() {
   return (
     <section id="github" className="section-container">
       <SectionHeading eyebrow="GitHub" title="Activity & Statistics" description="A live snapshot of my open-source activity and language usage." />
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="glass-card p-4">
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="glass-card p-3">
           <img
             loading="lazy"
             src={`https://github-readme-stats.vercel.app/api?username=${user}&show_icons=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=a78bfa&icon_color=60a5fa&text_color=cbd5e1`}
@@ -488,7 +561,7 @@ function GithubStats() {
             className="w-full"
           />
         </div>
-        <div className="glass-card p-4">
+        <div className="glass-card p-3">
           <img
             loading="lazy"
             src={`https://github-readme-streak-stats.herokuapp.com?user=${user}&theme=tokyonight&hide_border=true&background=00000000&stroke=a78bfa&ring=60a5fa&fire=a78bfa&currStreakLabel=cbd5e1`}
@@ -496,7 +569,7 @@ function GithubStats() {
             className="w-full"
           />
         </div>
-        <div className="glass-card p-4 md:col-span-2">
+        <div className="glass-card p-3 md:col-span-2">
           <img
             loading="lazy"
             src={`https://github-readme-stats.vercel.app/api/top-langs/?username=${user}&layout=compact&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=a78bfa&text_color=cbd5e1&langs_count=8`}
@@ -504,7 +577,7 @@ function GithubStats() {
             className="mx-auto"
           />
         </div>
-        <div className="glass-card p-4 md:col-span-2">
+        <div className="glass-card p-3 md:col-span-2">
           <img
             loading="lazy"
             src={`https://ghchart.rshah.org/8b5cf6/${user}`}
@@ -521,8 +594,8 @@ function Contact() {
   return (
     <section id="contact" className="section-container">
       <SectionHeading eyebrow="Contact" title="Let's build something together" description="I'm actively looking for full-time AI/Backend Developer roles. The fastest way to reach me is via email, phone, or LinkedIn." />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <a href={`mailto:${PROFILE.email}`} className="glass-card glass-card-hover flex items-start gap-4 p-6">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <a href={`mailto:${PROFILE.email}`} className="glass-card glass-card-hover flex items-start gap-4 p-5">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
             <Mail className="h-5 w-5" />
           </div>
@@ -531,7 +604,7 @@ function Contact() {
             <div className="mt-1 truncate font-medium">{PROFILE.email}</div>
           </div>
         </a>
-        <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glass-card glass-card-hover flex items-start gap-4 p-6">
+        <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glass-card glass-card-hover flex items-start gap-4 p-5">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
             <Phone className="h-5 w-5" />
           </div>
@@ -540,7 +613,7 @@ function Contact() {
             <div className="mt-1 truncate font-medium">{PROFILE.phone}</div>
           </div>
         </a>
-        <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glass-card glass-card-hover flex items-start gap-4 p-6">
+        <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glass-card glass-card-hover flex items-start gap-4 p-5">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
             <Linkedin className="h-5 w-5" />
           </div>
@@ -549,7 +622,7 @@ function Contact() {
             <div className="mt-1 truncate font-medium">Connect with me</div>
           </div>
         </a>
-        <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glass-card glass-card-hover flex items-start gap-4 p-6">
+        <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glass-card glass-card-hover flex items-start gap-4 p-5">
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-brand)] text-white">
             <Github className="h-5 w-5" />
           </div>
